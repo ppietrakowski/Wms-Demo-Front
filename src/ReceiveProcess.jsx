@@ -2,7 +2,6 @@ import * as ReactRouter from 'react-router-dom'
 import { ApplicationHeader } from './ApplicationHeader.jsx';
 import { InlineMessage } from './InlineMessage.jsx';
 import { Form } from './Form.jsx';
-import InputText from './InputText.jsx';
 import { api } from './api.jsx';
 import React, { useEffect } from 'react';
 import { useState } from 'react';
@@ -31,7 +30,7 @@ function ReceiveScanID({ user, setStage, setFormData, setMessage }) {
             setFormData({
                 products: products,
                 shipId: shipId,
-                itemID: ''
+                itemId: ''
             })
 
             setMessage({ message: message, type: 'success' })
@@ -71,7 +70,7 @@ function ReceiveItemID({ user, setStage, formData, setFormData, setMessage }) {
                     if (formData.products[index].damaged) {
                         setMessage({ message: 'Damaged product !', 'type': 'warning' })
                     }
-                    setFormData({ productDamaged: formData.products[index].damaged, itemID: p.data.product['id'], shipId: formData.shipId, products: formData.products })
+                    setFormData({ productDamaged: formData.products[index].damaged, itemId: p.data.product['id'], shipId: formData.shipId, products: formData.products })
                     setStage(RS_SCAN_TOTE_ID)
                 }
             }
@@ -112,7 +111,7 @@ function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }
             return;
         }
 
-        let index = formData.products.findIndex(v => v.code == formData.itemID)
+        let index = formData.products.findIndex(v => v.code == formData.itemId)
         const testHasSameFlagsResponse = await api.post('has_container_same_damage_flag_as_next_product', {
             'tote_id': toteId,
             'damaged': formData.productDamaged
@@ -124,7 +123,7 @@ function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }
         }
 
         api.post(`stow-item/`, {
-            'products': [{ id: formData.itemID, count: 1 }],
+            'products': [{ id: formData.itemId, count: 1 }],
             'target_bin': toteId,
             'container': formData.shipId
         })
@@ -135,8 +134,8 @@ function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }
                         formData.products.splice(index, 1)
                     }
 
-                    setFormData({ shipId: formData.shipId, products: formData.products, itemID: '' })
-                    setMessage({ message: `Inserted product \'${formData.itemID}\' to '${toteId}'`, type: 'success' })
+                    setFormData({ shipId: formData.shipId, products: formData.products, itemId: '' })
+                    setMessage({ message: `Inserted product \'${formData.itemId}\' to '${toteId}'`, type: 'success' })
                     setStage(RS_SCAN_ITEM_ID)
                 }
             })
@@ -151,7 +150,7 @@ function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }
         <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
             Scan {label} tote id
         </label>
-        <input id={'item-id'} className={`form-control form-control-lg fs-3`} type={'text'} name={'toteId'} maxLength={12}
+        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'toteId'} maxLength={12}
             defaultValue={''} autoComplete={'off'} autoFocus={true} />
     </Form>
 }
@@ -162,7 +161,7 @@ export function ReceiveScanProblemId({ setStage, setFormData, formData, setMessa
         try {
             await api.put('receive/ps-raise', {
                 reason: formData.psrReason,
-                ship_id: formData.shipID,
+                ship_id: formData.shipId,
                 psr_id: psrId,
             })
             setMessage({ message: e.response?.data.message, 'type': 'error' })
@@ -170,7 +169,7 @@ export function ReceiveScanProblemId({ setStage, setFormData, formData, setMessa
             setMessage({ message: e.response?.data.message, 'type': 'error' })
         }
 
-        setFormData({ ...formData, itemID: '' })
+        setFormData({ ...formData, itemId: '' })
         setMessage({ message: `Send product ${psrId} to Problem Solve`, type: 'success' })
         setStage(RS_SCAN_ITEM_ID)
     }
@@ -180,7 +179,7 @@ export function ReceiveScanProblemId({ setStage, setFormData, formData, setMessa
             <label htmlFor={'psr-id'} className="form-label text-center fw-bold w-100">
                 Scan PSR code
             </label>
-            <input id={'psr-id'} className={`form-control form-control-lg fs-3`} type={'text'} name={'psrId'} maxLength={12}
+            <input id={'psr-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'psrId'} maxLength={12}
                 defaultValue={''} autoComplete={'off'} autoFocus={true} />
         </Form>
         <button className='btn fs-4 btn-secondary text-white border-bottom-0 fw-semibold rounded-0 position-fixed mx-auto scan-wrap bottom-0 start-50 translate-middle-x'
@@ -192,7 +191,7 @@ export function ReceiveScanProblemId({ setStage, setFormData, formData, setMessa
 export function Receive({ user }) {
 
     let [stage, setStage] = useState(0)
-    let [formData, setFormData] = useState({ itemID: '', products: [], shipID: '' })
+    let [formData, setFormData] = useState({ itemId: '', products: [], shipId: '' })
     let [message, setMessage] = useState({ type: 'danger' })
     function submitPSRReason(reason) {
         setFormData({ psrReason: reason, ...formData })
@@ -214,7 +213,7 @@ export function Receive({ user }) {
                     <></>
             }
         </ApplicationHeader>
-        {message.message && <InlineMessage message={message.message} type={message.type} />}
+        {message.message && <InlineMessage message={message.message} type={message.type} setMessage={setMessage} />}
         {(stage == RS_SCAN_SHIP_ID) && <ReceiveScanID setMessage={setMessage} formData={formData} setFormData={setFormData} user={user} setStage={setStage} />}
         {(stage == RS_SCAN_ITEM_ID) && <ReceiveItemID setMessage={setMessage} formData={formData} setFormData={setFormData} user={user} setStage={setStage} />}
         {(stage == RS_SCAN_TOTE_ID) && <ReceiveScanToteID setMessage={setMessage} formData={formData} setFormData={setFormData} user={user} setStage={setStage} />}

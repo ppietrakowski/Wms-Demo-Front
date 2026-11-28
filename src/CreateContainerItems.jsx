@@ -31,6 +31,7 @@ function ScanProducts({ formData, setFormData, setMessage, setStage }) {
 
     function submit(product) {
 
+
         api.get(`get-product/${product}/`).then(response => {
 
             const baseProductCode = response.data.product['id']

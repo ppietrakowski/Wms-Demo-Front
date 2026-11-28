@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
 import { api } from './api.jsx';
 import { Form } from './Form.jsx';
 import InputText from './InputText.jsx';
-import { FormButton } from './FormButton.jsx';
 import { InlineMessage } from './InlineMessage.jsx';
 import apiGetMessage from './apiGetMessage.jsx';
 
@@ -32,7 +30,7 @@ export function Login({ onLoginSuccess, onLoginFailure }) {
 
     return (
         <div>
-            {inlineMessage.message ? (<InlineMessage message={inlineMessage.message} type={inlineMessage.type} />) : (<></>)}
+            {inlineMessage.message ? (<InlineMessage message={inlineMessage.message} type={inlineMessage.type} setMessage={setInlineMessage} />) : (<></>)}
             <Form submitCallback={handleLogin} positionedAtCentered={true}>
                 <InputText
                     type="text"
@@ -48,9 +46,9 @@ export function Login({ onLoginSuccess, onLoginFailure }) {
                     onChange={(e) => setCredentials({ ...credentials, password: e.target.value })}>
                     Enter password
                 </InputText>
-                <FormButton type='submit'>
+                <button type='submit' className='btn btn-primary'>
                     Log In
-                </FormButton>
+                </button>
             </Form >
         </div>
     );

@@ -1,25 +1,26 @@
 import * as ReactRouter from 'react-router-dom'
-import { MainMenu } from './MainMenu.jsx';
-import { Receive } from './ReceiveProcess.jsx';
-import { Login } from './Login.jsx';
-import { use, useEffect, useState } from 'react';
-import { api } from './api.jsx';
-import { MoveToDropzone } from './MoveToDropZone.jsx';
-import { Stow } from './StowProcess.jsx';
-import CreateContainerItems from './CreateContainerItems.jsx';
-import ShowContainerItems from './ShowContainerItems.jsx';
-import CreateProductEmpty from './CreateProductEmpty.jsx';
-import MoveItemFromContainerToContainer from './MoveItemFromContainerToContainer.jsx';
+import { MainMenu } from './MainMenu.jsx'
+import { Receive } from './ReceiveProcess.jsx'
+import { Login } from './Login.jsx'
+import { use, useEffect, useState } from 'react'
+import { api } from './api.jsx'
+import { MoveToDropzone } from './MoveToDropZone.jsx'
+import { Stow } from './StowProcess.jsx'
+import CreateContainerItems from './CreateContainerItems.jsx'
+import ShowContainerItems from './ShowContainerItems.jsx'
+import CreateProductEmpty from './CreateProductEmpty.jsx'
+import MoveItemFromContainerToContainer from './MoveItemFromContainerToContainer.jsx'
 
 
 
 function Application() {
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [user, setUser] = useState(null)
+    const [loading, setLoading] = useState(true)
+
     useEffect(() => {
         api.get('authuser/')
             .then((response) => {
-                setUser(response.data);
+                setUser(response.data)
             })
             .catch((error) => {
                 setUser(null)
@@ -77,4 +78,4 @@ function Application() {
     </ReactRouter.HashRouter>)
 }
 
-export default Application;
+export default Application

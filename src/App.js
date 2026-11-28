@@ -1,4 +1,4 @@
-import Application from "./App.jsx";
+import Application from "./App.jsx"
 
-const App = Application;
-export default App;
+const App = Application
+export default App

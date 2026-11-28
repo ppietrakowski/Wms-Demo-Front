@@ -16,7 +16,7 @@ const MapTypes = {
     'info': 'primary',
     'error': 'danger'
 }
-export function InlineMessage({ message, type, temporary = true, timeToDissapearMS = 5000 }) {
+export function InlineMessage({ message, type, temporary = true, timeToDisappearMS = 5000, setMessage }) {
 
     const t = MapTypes[type] || type
 
@@ -24,9 +24,12 @@ export function InlineMessage({ message, type, temporary = true, timeToDissapear
 
     if (temporary) {
         useEffect(() => {
-            setVisible(true)
-            const handle = setTimeout(() => setVisible(false), timeToDissapearMS)
-            return () => clearTimeout(handle)
+            if (message) {
+                setVisible(true)
+                const handle = setTimeout(() => { setVisible(false); setMessage({}) }, timeToDisappearMS)
+                return () => clearTimeout(handle)
+            }
+
         }, [message])
     }
 

@@ -5,6 +5,7 @@ import ShowModal from "./ShowModal";
 import { InlineMessage } from "./InlineMessage.jsx";
 import { api } from "./api.jsx";
 import apiGetMessage from './apiGetMessage.jsx'
+import { Form } from "./Form.jsx";
 
 const MOVE_MODE_SINGLE = 0
 const MOVE_MODE_ALL_PRODUCT = 1
@@ -37,18 +38,22 @@ function ChangeModeButton({ text, currentMode, targetMode, setMode, setMessage }
 
 function ScanSourceContainer({ setFormData, setMessage, advanceStage }) {
 
-    function onSubmitContainer(container) {
+    function onSubmitContainer({ container }) {
         setFormData({ sourceContainer: container })
         advanceStage()
     }
 
-    return <ScanFormText outputName={'container'} onSubmit={container => onSubmitContainer(container)}>
-        Scan source container
-    </ScanFormText>
+    return <Form submitCallback={onSubmitContainer} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
+            Scan source container id
+        </label>
+        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 function ScanProduct({ setFormData, formData, setMessage, advanceStage }) {
-    function checkHasProduct(product) {
+    function checkHasProduct({ product }) {
         api.post(`stow-get-product/`, {
             product_code: product,
             container: formData.sourceContainer,
@@ -63,15 +68,19 @@ function ScanProduct({ setFormData, formData, setMessage, advanceStage }) {
             })
     }
 
-    return <ScanFormText outputName={'product'} onSubmit={product => checkHasProduct(product)}>
-        Scan Product
-    </ScanFormText>
+    return <Form submitCallback={checkHasProduct} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
+            Scan product from source container
+        </label>
+        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'product'} maxLength={12}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 
 function ScanProductDestinationContainer({ setFormData, setMessage, formData, moveMode, advanceStage }) {
 
-    function doMoveToContainer(destinationContainer) {
+    function doMoveToContainer({ destinationContainer }) {
         const count = (moveMode == MOVE_MODE_ALL_PRODUCT) ? formData.product.count : 1
         api.post('stow-item/', {
             container: formData.sourceContainer,
@@ -86,15 +95,19 @@ function ScanProductDestinationContainer({ setFormData, setMessage, formData, mo
             .catch(e => setMessage({ message: apiGetMessage(e), type: 'danger' }))
     }
 
-    return <ScanFormText outputName={'container'} onSubmit={destinationContainer => doMoveToContainer(destinationContainer)}>
-        <span>Scan destination container</span>
-    </ScanFormText>
+    return <Form submitCallback={doMoveToContainer} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
+            Scan destination container id
+        </label>
+        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'destinationContainer'} maxLength={12}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 
 function ScanDestinationContainer({ setFormData, setMessage, formData, moveMode, advanceStage }) {
 
-    function doMoveToContainer(destinationContainer) {
+    function doMoveToContainer({ destinationContainer }) {
         api.post('get-container-products/', {
             container: formData.sourceContainer
         })
@@ -112,9 +125,13 @@ function ScanDestinationContainer({ setFormData, setMessage, formData, moveMode,
             .catch(e => setMessage({ message: apiGetMessage(e), type: 'danger' }))
     }
 
-    return <ScanFormText outputName={'container'} onSubmit={destinationContainer => doMoveToContainer(destinationContainer)}>
-        <span>Scan destination container</span>
-    </ScanFormText>
+    return <Form submitCallback={doMoveToContainer} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
+            Scan destination container id
+        </label>
+        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'destinationContainer'} maxLength={12}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 const FullContainerStages = [
@@ -129,16 +146,20 @@ const ProductSingleStages = [
 ]
 
 function ScanClearContainer({ setMessage }) {
-    function onSubmitContainer(container) {
+    function onSubmitContainer({ container }) {
         api.post('clear-container/', {
             container
         })
             .then(() => setMessage({ message: 'Cleared container!', type: 'success' }))
     }
 
-    return <ScanFormText outputName={'container'} onSubmit={container => onSubmitContainer(container)}>
-        Scan source container
-    </ScanFormText>
+    return <Form submitCallback={onSubmitContainer} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
+            Scan container to clear
+        </label>
+        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 const RemoveProductMode = [
@@ -168,10 +189,10 @@ export default function MoveItemFromContainerToContainer({ user }) {
         <ApplicationHeader displayOptionsMenu={true} header={'Move product to container'} user={user} operationStatus={message.type || 'primary'}>
             <button className="btn dropdown-item" data-bs-toggle="modal" data-bs-target="#show-mode-change">Change moving mode</button>
         </ApplicationHeader>
-        <InlineMessage message={message.message} type={message.type} />
+        <InlineMessage message={message.message} type={message.type} setMessage={setMessage} />
         <Component setFormData={setFormData} formData={formData} setMessage={setMessage} moveMode={mode} advanceStage={advanceStage} />
 
-        <ShowModal buttons={[<button className="btn btn-primary" data-bs-dismiss="modal">Cancel</button>]} id={'show-mode-change'} title={'Change moving mode'}>
+        <ShowModal buttons={[<button className="btn btn-dark" data-bs-dismiss="modal">Cancel</button>]} id={'show-mode-change'} title={'Change moving mode'}>
             <div className="d-flex flex-column">
                 <ChangeModeButton currentMode={mode} setMessage={setMessage} targetMode={MOVE_MODE_SINGLE} setMode={setMode} text={'Single move mode'} />
                 <ChangeModeButton currentMode={mode} setMessage={setMessage} targetMode={MOVE_MODE_ALL_PRODUCT} setMode={setMode} text={'Full product move mode'} />

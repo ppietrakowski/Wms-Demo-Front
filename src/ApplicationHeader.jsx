@@ -1,7 +1,7 @@
 import * as ReactRouter from 'react-router-dom'
 import { api } from './api.jsx';
 
-export function DropDown({ children, icon, label, dropdownOnRightSide = false }) {
+export function DropDown({ children, icon, label }) {
     let className = 'dropdown-menu p-2 rounded-1 shadow'
     let iconDiv = <span>{label}</span>
 
@@ -22,7 +22,7 @@ export function DropDown({ children, icon, label, dropdownOnRightSide = false })
 
 async function handleLogout() {
     try {
-        await api.post('logout/');
+        await api.post('logout/')
 
         // trick to browser route to reset
         window.location.reload()
@@ -30,7 +30,7 @@ async function handleLogout() {
     }
 }
 
-export function ApplicationHeader({ user, operationStatus, header, displayOptionsMenu, children }) {
+export function ApplicationHeader({ user, header, displayOptionsMenu, children }) {
 
     let style = {
         gridTemplateColumns: '1fr auto 1fr',
@@ -45,9 +45,9 @@ export function ApplicationHeader({ user, operationStatus, header, displayOption
             displayOptionsMenu ?
                 (
                     <DropDown icon='fa fa-bars'>
+                        {children}
                         <ReactRouter.Link className='dropdown-item fs-6' to={'/'}>Menu</ReactRouter.Link>
                         <button className='dropdown-item fs-6' onClick={() => handleLogout()}>Logout</button>
-                        {children}
                     </DropDown>
                 ) :
                 (<button className='text-white dropdown-item fs-6' onClick={() => handleLogout()} style={{ width: 'fit-content' }}><span className='fa fa-sign-out'></span></button>)
