@@ -1,17 +1,21 @@
 
 /** Scan ID button on center just to normalize first ones inputs in various apps */
-export default function InputText({ submitElementKey, className, type, defaultValue, placeholder, onChange, maxLength, children }) {
+export default function InputText({ autofocus,
+    submitElementKey, className, type, defaultValue, placeholder, onChange,
+    maxLength, children, inputGroupClassName = ''
+}) {
     submitElementKey = submitElementKey || ''
     maxLength = maxLength || 100
 
+
     return <div key={submitElementKey} className={className || ''}>
-        <label htmlFor={submitElementKey} className="form-label small text-body-secondary translate-middle position-relative top-0 start-50">
+        <label htmlFor={submitElementKey} className="form-label text-center w-100">
             {children}
         </label>
-        <div className="input-group">
-            <input id={submitElementKey} className="form-control form-control-lg" type={type} name={submitElementKey} onChange={e => {
+        <div className={inputGroupClassName}>
+            <input id={submitElementKey} className="form-control form-control-lg fs-3" type={type} name={submitElementKey} onChange={e => {
                 onChange && onChange(e)
-            }} maxLength={maxLength} placeholder={placeholder || ''} defaultValue={defaultValue || ''} autoComplete={'off'} autoFocus={true} />
+            }} maxLength={maxLength} placeholder={placeholder || ''} defaultValue={defaultValue || ''} autoComplete={'off'} autoFocus={autofocus || false} />
         </div>
     </div >
 }

@@ -38,17 +38,7 @@ export function ApplicationHeader({ user, operationStatus, header, displayOption
         zIndex: 1660
     }
 
-    const classes = [`d-grid align-items-center navbar navbar-light px-3`]
-
-    if (operationStatus == 'success') {
-        classes.push(`bg-success text-white`)
-    }
-    else if (operationStatus == 'danger' || operationStatus == 'error') {
-        classes.push('bg-danger text-white')
-    }
-    else {
-        classes.push(`navbar-bg-primary`)
-    }
+    const classes = [`sticky-top d-grid align-items-center navbar navbar-light px-3 bg-primary-subtle text-white fw-semibold`]
 
     return <div className={classes.join(' ')} style={style}>
         {

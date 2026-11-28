@@ -4,10 +4,11 @@ import { InlineMessage } from './InlineMessage.jsx';
 import { Form } from './Form.jsx';
 import InputText from './InputText.jsx';
 import { api } from './api.jsx';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useState } from 'react';
 import ScanFormText from './ScanFormText.jsx';
 import ShowModal from './ShowModal.jsx';
+import { ActiveContainerAddOn } from './ActiveContainerAddOn.jsx';
 
 const RS_SCAN_SHIP_ID = 0
 const RS_SCAN_ITEM_ID = 1
@@ -22,19 +23,18 @@ const PSR_OTHER = 3
 
 
 function ReceiveScanID({ user, setStage, setFormData, setMessage }) {
-    async function submit(shipId) {
+    async function submit({ shipId }) {
         try {
             const response = await api.post('get_receive_products/', { 'ship_id': shipId })
             const { products, message, type } = response.data
 
             setFormData({
                 products: products,
-                shipID: shipId,
+                shipId: shipId,
                 itemID: ''
             })
 
             setMessage({ message: message, type: 'success' })
-
             setStage(RS_SCAN_ITEM_ID)
         }
         catch (e) {
@@ -42,14 +42,19 @@ function ReceiveScanID({ user, setStage, setFormData, setMessage }) {
         }
     }
 
-
-    return <ScanFormText onSubmit={shipId => submit(shipId)} outputName={'dropzone'} className={'w-100 p-1'}>
-        <span className="d-flex justify-content-center">Scan Ship Id</span>
-    </ScanFormText>
+    return <div className='mx-auto d-flex flex-column h-100 fs-4 mx-auto scan-wrap position-fixed translate-middle top-50 start-50'>
+        <Form submitCallback={submit} className={'align-self-center w-100 flex-grow-1 my-wrap'}>
+            <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+                Scan shipment id
+            </label>
+            <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'shipId'} maxLength={12}
+                defaultValue={''} autoComplete={'off'} autoFocus={true} />
+        </Form>
+    </div>
 }
 
 function ReceiveItemID({ user, setStage, formData, setFormData, setMessage }) {
-    async function submit(itemId) {
+    async function submit({ itemId }) {
         api.get(`get-product/${itemId}/`).then(p => {
             const index = formData.products.findIndex(v => v.code == p.data.product['id'])
             if (index == -1) {
@@ -62,23 +67,40 @@ function ReceiveItemID({ user, setStage, formData, setFormData, setMessage }) {
                     setMessage({ message: 'No such item', type: 'danger' })
                 }
                 else {
-                    setMessage({ 'type': 'success', 'message': `Selected item ${itemId}(${formData.products[index].code})` })
-                    setFormData({ itemID: p.data.product['id'], shipID: formData.shipID, products: formData.products })
+
+                    if (formData.products[index].damaged) {
+                        setMessage({ message: 'Damaged product !', 'type': 'warning' })
+                    }
+                    setFormData({ productDamaged: formData.products[index].damaged, itemID: p.data.product['id'], shipId: formData.shipId, products: formData.products })
                     setStage(RS_SCAN_TOTE_ID)
                 }
             }
         }).catch(e => console.log(e))
     }
 
-    return <ScanFormText onSubmit={itemId => submit(itemId)} outputName={'dropzone'} className={'w-100 p-1'}>
-        <span className="d-flex justify-content-center">Scan Item Id</span>
-    </ScanFormText>
+    return <div className='w-100 h-100 fs-4'>
+        <Form names={["itemId"]} submitCallback={submit} className={'align-self-center mx-auto scan-wrap position-fixed translate-middle top-50 start-50'}>
+            <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100">
+                Scan item id
+            </label>
+            <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'itemId'} maxLength={13}
+                defaultValue={''} autoComplete={'off'} autoFocus={true} />
+        </Form>
+        <button className='btn fs-4 btn-secondary disable-borders-left-right-smallscreen border-bottom-0 text-white fw-semibold rounded-0 position-fixed mx-auto scan-wrap bottom-0 start-50 translate-middle-x'
+            onClick={e => setStage(RS_SCAN_SHIP_ID)}
+        >Finish receiving</button>
+    </div>
 }
 
 
 function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }) {
 
-    async function submit(toteId) {
+    let label = 'sellable'
+
+    if (formData.productDamaged) {
+        label = 'damage'
+    }
+    async function submit({ toteId }) {
 
         if (!toteId.startsWith('ts')) {
             setMessage({ 'message': 'Invalid container, please scan tote ID with \'ts\' code', 'type': 'danger' })
@@ -86,25 +108,25 @@ function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }
         }
 
         if (toteId.startsWith('tsDMG')) {
-            setMessage({ 'message': 'Invalid container, please scan sellable tote ID', 'type': 'danger' })
+            setMessage({ 'message': `Invalid container, please scan ${label} tote ID`, 'type': 'danger' })
             return;
         }
 
         let index = formData.products.findIndex(v => v.code == formData.itemID)
         const testHasSameFlagsResponse = await api.post('has_container_same_damage_flag_as_next_product', {
             'tote_id': toteId,
-            'damaged': false
+            'damaged': formData.productDamaged
         })
 
         if (!testHasSameFlagsResponse.data) {
-            setMessage({ 'message': 'Invalid container. Use empty or sellable container !', 'type': 'danger' })
+            setMessage({ 'message': `Invalid container. Use empty or ${label} container !`, 'type': 'danger' })
             return;
         }
 
         api.post(`stow-item/`, {
-            'products': [ {id: formData.itemID, count: 1} ],
+            'products': [{ id: formData.itemID, count: 1 }],
             'target_bin': toteId,
-            'container': formData.shipID
+            'container': formData.shipId
         })
             .then(response => {
                 if (response.status == 200 || response.status == 201) {
@@ -113,7 +135,7 @@ function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }
                         formData.products.splice(index, 1)
                     }
 
-                    setFormData({ shipID: formData.shipID, products: formData.products, itemID: '' })
+                    setFormData({ shipId: formData.shipId, products: formData.products, itemID: '' })
                     setMessage({ message: `Inserted product \'${formData.itemID}\' to '${toteId}'`, type: 'success' })
                     setStage(RS_SCAN_ITEM_ID)
                 }
@@ -124,22 +146,19 @@ function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }
 
     }
 
-    return <ScanFormText onSubmit={toteId => submit(toteId)} outputName={'dropzone'} className={'w-100 p-1'}>
-        <span className="d-flex justify-content-center">Scan Sellable Tote Id</span>
-    </ScanFormText>
-}
 
-export function ReceiveProblemMenu({ setStage, setFormData, formData, setMessage }) {
-
-
-    const buttonClass = 'btn btn-lg btn-dark w-100 rounded-0'
-
-    return
+    return <Form submitCallback={submit} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
+            Scan {label} tote id
+        </label>
+        <input id={'item-id'} className={`form-control form-control-lg fs-3`} type={'text'} name={'toteId'} maxLength={12}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 
 export function ReceiveScanProblemId({ setStage, setFormData, formData, setMessage }) {
-    async function submit(psrId) {
+    async function submit({ psrId }) {
         try {
             await api.put('receive/ps-raise', {
                 reason: formData.psrReason,
@@ -156,17 +175,24 @@ export function ReceiveScanProblemId({ setStage, setFormData, formData, setMessa
         setStage(RS_SCAN_ITEM_ID)
     }
 
-    return <ScanFormText onSubmit={problemId => submit(problemId)} outputName={'dropzone'} className={'w-100 p-1'}>
-        <span className="d-flex justify-content-center">Scan Problem Id</span>
-        <button className='w-100 btn btn-secondary mt-5' onClick={e => setStage(RS_SCAN_ITEM_ID)}>Cancel</button>
-    </ScanFormText>
+    return <div className='w-100 h-100 fs-4'>
+        <Form names={["itemId"]} submitCallback={submit} className={'align-self-center mx-auto scan-wrap position-fixed translate-middle top-50 start-50'}>
+            <label htmlFor={'psr-id'} className="form-label text-center fw-bold w-100">
+                Scan PSR code
+            </label>
+            <input id={'psr-id'} className={`form-control form-control-lg fs-3`} type={'text'} name={'psrId'} maxLength={12}
+                defaultValue={''} autoComplete={'off'} autoFocus={true} />
+        </Form>
+        <button className='btn fs-4 btn-secondary text-white border-bottom-0 fw-semibold rounded-0 position-fixed mx-auto scan-wrap bottom-0 start-50 translate-middle-x'
+            onClick={e => setStage(RS_SCAN_ITEM_ID)}
+        >Cancel</button>
+    </div>
 }
 
 export function Receive({ user }) {
 
     let [stage, setStage] = useState(0)
     let [formData, setFormData] = useState({ itemID: '', products: [], shipID: '' })
-
     let [message, setMessage] = useState({ type: 'danger' })
     function submitPSRReason(reason) {
         setFormData({ psrReason: reason, ...formData })
@@ -174,8 +200,14 @@ export function Receive({ user }) {
     }
     const StagesWithProblemSolveButton = [RS_SCAN_ITEM_ID, RS_SCAN_TOTE_ID]
 
-    return <div>
-        <ApplicationHeader user={user} header='Receive' operationStatus='primary' displayOptionsMenu={true}>
+    const header = ['Receive']
+
+    if (formData.shipId) {
+        header.push(formData.shipId)
+    }
+
+    return <div className='d-flex flex-column vh-100'>
+        <ApplicationHeader user={user} header={header.join('-')} operationStatus='primary' displayOptionsMenu={true}>
             {
                 (StagesWithProblemSolveButton.some(v => v == stage)) ?
                     <button className='dropdown-item fs-6' data-bs-toggle="modal" data-bs-target="#raise-error">Report problem</button> :
@@ -189,14 +221,13 @@ export function Receive({ user }) {
         {(stage == RS_SCAN_PROBLEM_CODE) && <ReceiveScanProblemId setMessage={setMessage} formData={formData} setFormData={setFormData} user={user} setStage={setStage} />}
         <ShowModal id={'raise-error'} title={'Select problem reason'} buttons={
             [
-                <div className="d-flex">
-                    <button type="button" class="btn btn-primary m-1" onClick={e => submitPSRReason(PSR_DAMAGED)} data-bs-dismiss="modal">Damaged</button>
-                    <button type="button" class="btn btn-primary m-1" onClick={e => submitPSRReason(PSR_DAMAGED_CODE)} data-bs-dismiss="modal">Damaged Code</button>
-                    <button type="button" class="btn btn-primary m-1" onClick={e => submitPSRReason(PSR_OTHER)} data-bs-dismiss="modal">Other</button>
-                    <button type="button" class="btn btn-primary m-1" data-bs-dismiss="modal">Cancel</button>
-                </div>
+                <button type="button" className="btn btn-dark m-1" data-bs-dismiss="modal">Cancel</button>
             ]}>
-            Select reason for report problem
+            <div className="d-flex flex-column">
+                <button type="button" className="btn btn-secondary fw-semibold app-border-secondary m-1" onClick={e => submitPSRReason(PSR_DAMAGED)} data-bs-dismiss="modal">Damaged</button>
+                <button type="button" className="btn btn-secondary fw-semibold app-border-secondary m-1" onClick={e => submitPSRReason(PSR_DAMAGED_CODE)} data-bs-dismiss="modal">Unreadable code</button>
+                <button type="button" className="btn btn-secondary fw-semibold app-border-secondary m-1" onClick={e => submitPSRReason(PSR_OTHER)} data-bs-dismiss="modal">Other</button>
+            </div>
         </ShowModal>
     </div>
 }

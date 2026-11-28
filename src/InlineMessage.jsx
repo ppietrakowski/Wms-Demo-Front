@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 
 
 function getIconForMessage(type) {
@@ -15,12 +16,27 @@ const MapTypes = {
     'info': 'primary',
     'error': 'danger'
 }
-export function InlineMessage({ message, type }) {
+export function InlineMessage({ message, type, temporary = true, timeToDissapearMS = 5000 }) {
 
     const t = MapTypes[type] || type
 
+    const [visible, setVisible] = useState(true)
+
+    if (temporary) {
+        useEffect(() => {
+            setVisible(true)
+            const handle = setTimeout(() => setVisible(false), timeToDissapearMS)
+            return () => clearTimeout(handle)
+        }, [message])
+    }
+
+
+    if (!visible) {
+        return <div></div>
+    }
+
     let icon = getIconForMessage(t)
-    return <div className={`alert alert-${t} rounded-0 border-0`}>
+    return <div className={`alert alert-${t} rounded-0 border-0 m-0`}>
         {icon}
         <span>{message}</span>
     </div>

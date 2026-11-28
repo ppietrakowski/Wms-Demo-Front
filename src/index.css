@@ -30,7 +30,48 @@ code {
   position: absolute;
 }
 
-.navbar-bg-primary {
-  background-color: rgb(0, 33, 61);
-  color: white
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 992px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1400px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+.scan-wrap {
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .scan-wrap {
+    width: 60vw;
+  }
+}
+
+:root {
+  --app-primary: #343a40;
+  --app-secondary: #5a6268;
+  /* ciemny grafit zamiast granatu */
+  --app-danger: #343a40;
+  /* na razie też szary, bez czerwieni */
+  --app-ok: #6c757d;
+  --app-warn: #6c757d;
+  --app-border-w: 2px;
+}
+
+.disable-borders-left-right-smallscreen {}
+
+@media (max-width: 992px) {
+  .disable-borders-left-right-smallscreen {
+    border-left-width: 0 !important;
+    border-right-width: 0 !important;
+  }
 }

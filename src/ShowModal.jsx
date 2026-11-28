@@ -10,7 +10,7 @@ export default function ShowModal({ title, children, buttons, id }) {
                     {children}
 
                 </div>
-                <div class="modal-footer d-flex justify-content-between">
+                <div class="modal-footer d-flex justify-content-center">
                     {buttons}
                 </div>
             </div>

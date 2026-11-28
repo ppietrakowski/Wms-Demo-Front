@@ -202,7 +202,7 @@ function StowScanLocation({ setMessage, setFormData, formData, setStage }) {
             <span className="text-center w-100">Place <span className="fw-bold">item</span>, then scan <span className="fw-bold">bin</span></span>
             <div className="m-2" style={{ padding: '1px', backgroundColor: 'var(--bs-gray-700)' }}></div>
             <div className="d-flex justify-content-between">
-                <div className="w-25 d-flex flex-column"  style={{ height: '20vh', maxHeight: '20vh' }}>
+                <div className="w-25 d-flex flex-column" style={{ height: '20vh', maxHeight: '20vh' }}>
                     <div className="badge bg-primary">Blocking small in full shelf</div>
                     <img src="product.png" alt="[Product Image]" className="mt-2 w-100" style={{ backgroundColor: 'var(--bs-gray-700)', height: '20vh', maxHeight: '20vh' }}></img>
                 </div>

@@ -80,7 +80,7 @@ function ShowContainerContent({ setMessage, formData, setFormData }) {
             <div className="form-label text-center">Scan container</div>
         </ScanContainerForm>
 
-        <div className="table-responsive m-1" style={{ maxHeight: '33vw', overflowY: 'auto' }}>
+        <div className="table-responsive m-1" style={{ maxHeight: '80vw', overflowY: 'auto' }}>
             <table className="table table-striped">
                 <thead className="sticky-top">
                     <tr>
