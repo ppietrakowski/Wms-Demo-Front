@@ -29,13 +29,14 @@ export function Login({ onLoginSuccess, onLoginFailure }) {
 
 
     return (
-        <div>
+        <div className='d-flex flex-column position-fixed start-50 translate-middle top-50 w-100 fs-4'>
             {inlineMessage.message ? (<InlineMessage message={inlineMessage.message} type={inlineMessage.type} setMessage={setInlineMessage} />) : (<></>)}
             <Form submitCallback={handleLogin} positionedAtCentered={true}>
                 <InputText
                     type="text"
                     placeholder="Username"
                     className='mt-4'
+                    autofocus={true}
                     onChange={(e) => setCredentials({ ...credentials, username: e.target.value })}>
                     Enter Username
                 </InputText>
@@ -46,9 +47,11 @@ export function Login({ onLoginSuccess, onLoginFailure }) {
                     onChange={(e) => setCredentials({ ...credentials, password: e.target.value })}>
                     Enter password
                 </InputText>
-                <button type='submit' className='btn btn-primary'>
-                    Log In
-                </button>
+                <div className='m-4'>
+                    <button type='submit' className='btn btn-primary'>
+                        Log In
+                    </button>
+                </div>
             </Form >
         </div>
     );

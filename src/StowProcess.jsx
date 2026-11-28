@@ -8,6 +8,7 @@ import ScanFormText from "./ScanFormText.jsx";
 import TextAccentLastChars from "./TextAccentLastChars.jsx";
 import ShowModal from "./ShowModal.jsx";
 import { ActiveContainerAddOn } from "./ActiveContainerAddOn.jsx";
+import ScanContainersFullscreen from "./ScanContainerFullScreenComponent.jsx";
 
 const STOW_SCAN_DROPZONE = 0
 const STOW_SCAN_CONTAINERS = 1
@@ -20,7 +21,7 @@ const STOW_MOVE_CONTAINERS_ENDSESSION = 7
 const STOW_MOVE_CONTAINERS_SHOWOVERFLOW = 8
 
 function StowScanDropzone({ user, setMessage, setStage, setFormData, formData, stage }) {
-    function submit(dropzone) {
+    function submit({ dropzone }) {
         if (dropzone.startsWith('dz-')) {
             setFormData({ ...formData, dropzone })
             setStage(STOW_SCAN_CONTAINERS)
@@ -30,75 +31,37 @@ function StowScanDropzone({ user, setMessage, setStage, setFormData, formData, s
         }
     }
 
-    return <ScanFormText onSubmit={dropzone => submit(dropzone)} outputName={'dropzone'}>
-        Scan dropzone to start stowing
-    </ScanFormText>
+    return <Form submitCallback={submit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+            Scan dropzone to start stowing
+        </label>
+        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'dropzone'} maxLength={12}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 function StowScanContainers({ message, setMessage, setStage, setFormData, formData }) {
-    const [containers, setContainers] = useState([])
-
-    function submit(container) {
-        if (container.startsWith('ts') || container.startsWith('cs')) {
-            if (!containers.some(c => c == container)) {
-                setContainers(containers.concat([container]))
-            }
-
-            if (message.type == 'danger') {
-                setMessage({})
-            }
-        } else {
-            setMessage({ message: 'Scanned invalid code !', type: 'danger' })
-        }
-    }
-
-    function onScannedAllContainers() {
+    function onScannedAllContainers(containers) {
         api.post('start-stow-session/', {
             containers: containers
         })
             .then(response => {
                 setFormData({ ...formData, containers })
-                setStage(STOW_SCAN_CONTAINER)
+                if (containers.length == 1) {
+                    setFormData({ ...formData, activeContainer: containers[0] })
+                    setStage(STOW_SCAN_ITEM)
+                } else {
+                    setStage(STOW_SCAN_CONTAINER)
+                }
+
             })
     }
-
-    if (containers.length == 0) {
-        return <ScanFormText onSubmit={container => submit(container)} outputName={'dropzone'} className={'text-center w-100 p-1'}>
-            Scan container
-        </ScanFormText>
-    }
-
-    return <div className="position-relative flex-grow-1 overflow-auto">
-        <div className="table-responsive m-1" style={{ maxHeight: '88%' }}>
-            <table className="table table-striped">
-                <thead className="sticky-top">
-                    <tr>
-                        <th scope="col">Index</th>
-                        <th scope="col">Name</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {containers.map((v, i) => <tr>
-                        <td>{i + 1}</td>
-                        <td>{v}</td>
-                    </tr>)
-                    }
-                </tbody>
-            </table>
-
-            <ScanFormText onSubmit={dropzone => submit(dropzone)} outputName={'dropzone'} className={'w-100 p-1'}>
-            </ScanFormText>
-        </div>
-        <div className="position-absolute bottom-0 start-0 w-100 d-flex flex-column p-2 ps-4 pe-4" style={{ background: 'var(--bs-gray-700)' }}>
-            <span className="position-relative w-100 text-center">Num scanned containers: {containers.length}</span>
-            <button className="btn btn-primary position-relative text-center w-100 rounded-0" onClick={e => onScannedAllContainers()}>Scanned all containers</button>
-        </div>
-    </div>
+    return <ScanContainersFullscreen onScannedAllContainers={onScannedAllContainers} onValidCodeScanned={() => setMessage({})} onInvalidCodeScanned={() => setMessage({ message: 'Invalid container code', type: 'error' })} />
 }
 
 function StowScanNextContainer({ setMessage, setFormData, formData, setStage }) {
 
-    function onSubmit(container) {
+    function onSubmit({ container }) {
         const code = container
         if (!formData.containers.includes(code)) {
             setMessage({ message: 'Invalid container or not added to session', type: 'error' })
@@ -110,17 +73,20 @@ function StowScanNextContainer({ setMessage, setFormData, formData, setStage }) 
         setStage(STOW_SCAN_ITEM)
     }
 
-
-    return <ScanFormText onSubmit={container => onSubmit(container)} outputName={'container_tmp'}>
-        Scan container
-    </ScanFormText>
+    return <Form submitCallback={onSubmit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+            Scan container
+        </label>
+        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 
 
 function StowScanProduct({ setMessage, setFormData, formData, setStage }) {
 
-    async function onSubmit(code) {
+    async function onSubmit({ code }) {
 
         if (code.startsWith('ts') || code.startsWith('cs')) {
 
@@ -149,13 +115,13 @@ function StowScanProduct({ setMessage, setFormData, formData, setStage }) {
             })
     }
 
-    const { activeContainer } = formData
-    return <div className='h-100'>
-        <ActiveContainerAddOn container={activeContainer} />
-        <ScanFormText outputName={'code'} onSubmit={code => onSubmit(code)}>
+    return <Form submitCallback={onSubmit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
             Scan product or container
-        </ScanFormText>
-    </div>
+        </label>
+        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'code'} maxLength={13}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 
@@ -267,6 +233,7 @@ function StowMoveContainers({ setMessage, setFormData, formData, setStage, messa
 }
 
 function sendEndStowSessionRequest(setStage, setFormData, setMessage) {
+    setMessage({})
     api.post('end-stow-session/')
         .then(response => {
             setFormData({})
@@ -280,7 +247,7 @@ function sendEndStowSessionRequest(setStage, setFormData, setMessage) {
 
 function StowMoveContainersScanDropzone({ user, setMessage, setStage, setFormData, formData, stage }) {
     async function submit(dropzone) {
-        const data = await api.post('stow-move-containers/', {
+        await api.post('stow-move-containers/', {
             'containers': formData.dropContainers,
             'dropzone': dropzone
         })
@@ -365,7 +332,7 @@ export function Stow({ user }) {
 
     const Component = StagesComponents[stage] || ErrorScan
 
-    return <div className="base d-flex flex-column vh-100">
+    return <div className="d-flex flex-column vh-100">
         <ApplicationHeader operationStatus={message.type} user={user} header={'Stow'} displayOptionsMenu={true}>
             {
                 stage <= STOW_SCAN_CONTAINER ?
@@ -379,8 +346,9 @@ export function Stow({ user }) {
             }
 
         </ApplicationHeader>
-        {message.message && <InlineMessage message={message.message} type={message.type} />}
+        {message.message && <InlineMessage message={message.message} type={message.type} setMessage={setMessage} />}
         <Component user={user} message={message} formData={formData} setFormData={setFormData} setStage={setStage} stage={stage} setMessage={setMessage} />
+        {!!formData.activeContainer && <ActiveContainerAddOn container={formData.activeContainer} />}
         <ShowModal id={'end-stow-session'} title={'End stow session'} buttons={
             [<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>,
             <div className="d-flex">

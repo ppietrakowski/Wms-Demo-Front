@@ -3,37 +3,12 @@ import { ApplicationHeader } from "./ApplicationHeader.jsx";
 import ScanFormText from "./ScanFormText.jsx";
 import { api } from "./api.jsx";
 import { InlineMessage } from "./InlineMessage.jsx";
-
-function ScanContainerForm({ outputName, placeholder, onSubmit, className, children }) {
-
-    const handleKeyDown = (e) => {
-        if (e.key === 'Enter') {
-            const code = e.target.value.trim();
-
-            if (code) {
-                onSubmit(code)
-            }
-
-            e.target.value = '';
-        }
-    };
-
-    const classes = ['d-flex flex-column justify-content-center text-center']
-
-    if (className) {
-        classes.push(className)
-    }
-
-    return <div className={classes.join(' ')}>
-        {children}
-        <input className="form-control" name={outputName} placeholder={placeholder} autoFocus={true} onKeyDown={e => handleKeyDown(e)} autoComplete="false">
-        </input>
-    </div>
-}
+import { Form } from "./Form.jsx";
+import { ActiveContainerAddOn } from "./ActiveContainerAddOn.jsx";
 
 function ScanContainer({ setMessage, formData, setFormData, setStage }) {
 
-    function onSubmit(container) {
+    function onSubmit({ container }) {
         api.post('get-container-products/', {
             container: container
         })
@@ -48,15 +23,17 @@ function ScanContainer({ setMessage, formData, setFormData, setStage }) {
             })
     }
 
-    return <div className="mb-3 position-fixed top-50 start-50 translate-middle">
-        <ScanContainerForm outputName={"Scan Container"} onSubmit={onSubmit}>
-            <div className="form-label text-center">Scan container</div>
-        </ScanContainerForm>
-    </div>
+    return <Form submitCallback={onSubmit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
+        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+            Scan container
+        </label>
+        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
+            defaultValue={''} autoComplete={'off'} autoFocus={true} />
+    </Form>
 }
 
 function ShowContainerContent({ setMessage, formData, setFormData }) {
-    function onSubmit(container) {
+    function onSubmit({ container }) {
         api.post('get-container-products/', {
             container: container
         })
@@ -75,12 +52,18 @@ function ShowContainerContent({ setMessage, formData, setFormData }) {
 
     const { products } = formData
 
-    return <div className="mvh-100 vw-100 d-flex flex-column" >
-        <ScanContainerForm className={'ms-auto me-auto'} placeholder={formData.container} outputName={"Scan Container"} onSubmit={onSubmit}>
-            <div className="form-label text-center">Scan container</div>
-        </ScanContainerForm>
-
-        <div className="table-responsive m-1" style={{ maxHeight: '80vw', overflowY: 'auto' }}>
+    return < div className="d-flex flex-column mh-100" style={{ minHeight: 0 }
+    }>
+        <div className="w-100 d-flex flex-column pb-3 flex-shrink-0 bg-body-tertiary">
+            <Form submitCallback={onSubmit} className={'align-self-center w-100 flex-grow-1 scanwrap'}>
+                <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+                    Scan container
+                </label>
+                <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
+                    defaultValue={''} autoComplete={'off'} autoFocus={true} />
+            </Form>
+        </div>
+        <div className="table-responsive m-2 flex-grow-1" style={{ minHeight: 0, maxHeight: '70vh' }}>
             <table className="table table-striped">
                 <thead className="sticky-top">
                     <tr>
@@ -100,6 +83,25 @@ function ShowContainerContent({ setMessage, formData, setFormData }) {
                         <td>{v.damaged ? 'true' : 'false'}</td>
                     </tr>)}
                 </tbody>
+            </table>
+        </div>
+    </div >
+
+
+    return <div className="mvh-100 vw-100 d-flex flex-column" >
+        <div className="w-100 d-flex flex-column p-2 ps-4 pe-4 flex-shrink-0 bg-body-tertiary">
+            <Form submitCallback={onSubmit} className={'flex-grow-1 scan-wrap'}>
+                <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+                    Scan container
+                </label>
+                <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
+                    defaultValue={''} autoComplete={'off'} autoFocus={true} />
+            </Form>
+        </div>
+
+        <div className="table-responsive m-1" style={{ maxHeight: '80vw', overflowY: 'auto' }}>
+            <table className="table table-striped">
+
             </table>
         </div>
 
@@ -125,8 +127,8 @@ export default function ShowContainerItems({ user }) {
     return <div className="vw-100 vh-100">
         <ApplicationHeader header={'Show container items'} operationStatus={'primary'} user={user} displayOptionsMenu={true}>
         </ApplicationHeader>
-        {!!inlineMessage.message && <InlineMessage message={inlineMessage.message} type={inlineMessage.type} />}
-        <div className="position-fixed bottom-0 start-0 ps-1 bg-dark text-white w-100">{formData.container}</div>
+        {!!inlineMessage.message && <InlineMessage message={inlineMessage.message} type={inlineMessage.type} setMessage={setInlineMessage} />}
+        <ActiveContainerAddOn container={formData.container} />
         <Component setFormData={setFormData} setMessage={setInlineMessage} formData={formData} setStage={setStage} />
     </div>
 }

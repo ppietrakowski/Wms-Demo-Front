@@ -82,7 +82,7 @@ export default function CreateContainerItems({ user }) {
     return <div className="w-100 h-100">
         <ApplicationHeader header={'Create Container'} user={user} displayOptionsMenu={true} operationStatus={message.type || 'primary'}>
         </ApplicationHeader>
-        {message.message && <InlineMessage message={message.message} type={message.type} />}
+        {message.message && <InlineMessage message={message.message} type={message.type} setMessage={setMessage} />}
 
         <Component setMessage={setMessage} setStage={setStage} setFormData={setFormData} formData={formData} />
     </div>
