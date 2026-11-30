@@ -72,7 +72,7 @@ function ScanProduct({ setFormData, formData, setMessage, advanceStage }) {
         <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
             Scan product from source container
         </label>
-        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'product'} maxLength={12}
+        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'product'} maxLength={13}
             defaultValue={''} autoComplete={'off'} autoFocus={true} />
     </Form>
 }
