@@ -35,15 +35,14 @@ function ScanContainersFullscreen({ onScannedAllProducts }) {
         api.get(`get-product/${product}/`).then(response => {
 
             const baseProductCode = response.data.product['id']
+            const { name } = response.data.product
             const index = products.findIndex(v => v.product == baseProductCode)
 
             if (index === -1) {
-                setProducts(products.concat([{ product: baseProductCode, count: 1 }]))
+                setProducts(products.concat([{ product: baseProductCode, count: 1, name }]))
             } else {
                 increase(baseProductCode)
             }
-
-            setCount(count + 1)
         })
             .catch(e => console.error(e))
 
@@ -66,6 +65,7 @@ function ScanContainersFullscreen({ onScannedAllProducts }) {
                 <thead className="sticky-top">
                     <tr>
                         <th scope="col">Index</th>
+                        <th scope="col">Name</th>
                         <th scope="col">Code</th>
                         <th scope="col">Count</th>
                         <th scope="col">Add</th>
@@ -74,15 +74,16 @@ function ScanContainersFullscreen({ onScannedAllProducts }) {
                 </thead>
                 <tbody>
                     {products.map((v, i) => (
-                        <tr>
+                        <tr key={v.product}>
                             <td>{i + 1}</td>
+                            <td>{v.name}</td>
                             <td>{v.product}</td>
                             <td>{v.count}</td>
                             <td className="fs-3">
-                                <button className="btn btn-success" onClick={e => increase(v.product)}>+</button>
+                                <button className="btn btn-lg btn-success w-100 h-100" onClick={e => increase(v.product)}>+</button>
                             </td>
                             <td className="fs-3">
-                                <button className="btn btn-success" onClick={e => decrease(v.product)}>-</button>
+                                <button className="btn btn-lg btn-success w-100 h-100" onClick={e => decrease(v.product)}>-</button>
                             </td>
                         </tr>
                     )
