@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Form } from "./Form"
 import { BUTTON_PRIMARY_CLASS, SCAN_FIELD_SIZE_AND_LOOK, SCAN_FIELD_SIZE_AND_LOOK_LABEL } from "./ConstClasses"
+import SingleTargetForm from "./SingleTargetForm"
 
 
 export default function ScanContainersFullscreen({ onScannedAllContainers, onInvalidCodeScanned, onValidCodeScanned }) {
@@ -19,13 +20,9 @@ export default function ScanContainersFullscreen({ onScannedAllContainers, onInv
     }
 
     if (containers.length == 0) {
-        return <Form submitCallback={submit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
-            <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`} >
-                Scan container
-            </label>
-            <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'container'} maxLength={12}
-                defaultValue={''} autoComplete={'off'} autoFocus={true} />
-        </Form>
+        return <SingleTargetForm name={'container'} submit={submit} classes={'scan-wrap position-fixed translate-middle top-50 start-50'}>
+            Scan container
+        </SingleTargetForm>
     }
 
     return <div className="d-flex flex-column h-100 flex-grow-1" style={{ minHeight: 0 }}>
@@ -48,13 +45,9 @@ export default function ScanContainersFullscreen({ onScannedAllContainers, onInv
 
         </div>
         <div className="w-100 d-flex flex-column p-2 ps-4 pe-4 flex-shrink-0 bg-body-tertiary">
-            <Form submitCallback={submit} className={'align-self-center w-100 flex-grow-1 my-wrap'}>
-                <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`} >
-                    Scan container
-                </label>
-                <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'container'} maxLength={12}
-                    defaultValue={''} autoComplete={'off'} autoFocus={true} />
-            </Form>
+            <SingleTargetForm name={'container'} submit={submit} classes={'align-self-center w-100 flex-grow-1 my-wrap'}>
+                Scan container
+            </SingleTargetForm>
             <button className={`${BUTTON_PRIMARY_CLASS} position-relative text-center fs-4 w-100`} onClick={() => onScannedAllContainers(containers)}>Scanned all containers</button>
         </div>
     </div>

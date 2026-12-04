@@ -9,6 +9,7 @@ import ScanFormText from './ScanFormText.jsx';
 import ShowModal from './ShowModal.jsx';
 import { ActiveContainerAddOn } from './ActiveContainerAddOn.jsx';
 import { BUTTON_SECONDARY_CLASS, CONTAINER_FIXED_ON_CENTER, SCAN_FIELD_SIZE_AND_LOOK, SCAN_FIELD_SIZE_AND_LOOK_LABEL } from './ConstClasses.jsx';
+import SingleTargetForm from './SingleTargetForm.jsx';
 
 const RS_SCAN_SHIP_ID = 0
 const RS_SCAN_ITEM_ID = 1
@@ -42,14 +43,10 @@ function ReceiveScanID({ user, setStage, setFormData, setMessage }) {
     }
 
     return <div className={`mx-auto d-flex flex-column h-100 fs-4 mx-auto scan-wrap ${CONTAINER_FIXED_ON_CENTER} translate-middle`}>
-        <Form submitCallback={submit} className={'align-self-center w-100 flex-grow-1'}>
-            <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
-                Scan shipment id
-            </label>
-            <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'shipId'} maxLength={12}
-                defaultValue={''} autoComplete={'off'} autoFocus={true} />
-        </Form>
-    </div>
+        <SingleTargetForm submit={submit} classes={'align-self-center w-100 flex-grow-1'} name={'shipId'}>
+            Scan shipment id
+        </SingleTargetForm>
+    </div >
 }
 
 function ReceiveItemID({ user, setStage, formData, setFormData, setMessage }) {
@@ -78,13 +75,9 @@ function ReceiveItemID({ user, setStage, formData, setFormData, setMessage }) {
     }
 
     return <div className='w-100 h-100 fs-4'>
-        <Form names={["itemId"]} submitCallback={submit} className={'align-self-center mx-auto scan-wrap position-fixed translate-middle top-50 start-50'}>
-            <label htmlFor={'item-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
-                Scan item id
-            </label>
-            <input id={'item-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'itemId'} maxLength={13}
-                defaultValue={''} autoComplete={'off'} autoFocus={true} />
-        </Form>
+        <SingleTargetForm submit={submit} name={'itemId'} maxLength={13} classes={'mx-auto scan-wrap position-fixed translate-middle top-50 start-50'}>
+            Scan item id
+        </SingleTargetForm>
         <button className={`${BUTTON_SECONDARY_CLASS} disable-borders-left-right-smallscreen border-bottom-0 rounded-0 position-fixed mx-auto scan-wrap bottom-0 start-50 translate-middle-x`}
             onClick={e => setStage(RS_SCAN_SHIP_ID)}
         >Finish receiving</button>
@@ -145,14 +138,9 @@ function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }
 
     }
 
-
-    return <Form submitCallback={submit} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'item-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
-            Scan {label} tote id
-        </label>
-        <input id={'item-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'toteId'} maxLength={12}
-            defaultValue={''} autoComplete={'off'} autoFocus={true} />
-    </Form>
+    return <SingleTargetForm name={'toteId'} submit={submit} classes={'align-self-center mx-auto m-1 position-fixed translate-middle top-50 start-50'}>
+        Scan {label} tote id
+    </SingleTargetForm>
 }
 
 
@@ -175,13 +163,9 @@ export function ReceiveScanProblemId({ setStage, setFormData, formData, setMessa
     }
 
     return <div className='w-100 h-100 fs-4'>
-        <Form names={["itemId"]} submitCallback={submit} className={'align-self-center mx-auto scan-wrap position-fixed translate-middle top-50 start-50'}>
-            <label htmlFor={'psr-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
-                Scan PSR code
-            </label>
-            <input id={'psr-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'psrId'} maxLength={12}
-                defaultValue={''} autoComplete={'off'} autoFocus={true} />
-        </Form>
+        <SingleTargetForm name={"itemId"} submit={submit} classes={'align-self-center mx-auto position-fixed translate-middle top-50 start-50'}>
+            Scan PSR code
+        </SingleTargetForm>
         <button className='btn fs-4 btn-secondary text-white border-bottom-0 fw-semibold rounded-0 position-fixed mx-auto scan-wrap bottom-0 start-50 translate-middle-x'
             onClick={e => setStage(RS_SCAN_ITEM_ID)}
         >Cancel</button>

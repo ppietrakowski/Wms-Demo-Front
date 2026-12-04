@@ -6,6 +6,7 @@ import { InlineMessage } from "./InlineMessage.jsx";
 import { Form } from "./Form.jsx";
 import { ActiveContainerAddOn } from "./ActiveContainerAddOn.jsx";
 import { SCAN_FIELD_SIZE_AND_LOOK, SCAN_FIELD_SIZE_AND_LOOK_LABEL } from "./ConstClasses.jsx";
+import SingleTargetForm from "./SingleTargetForm.jsx";
 
 function ScanContainer({ setMessage, formData, setFormData, setStage }) {
 
@@ -24,13 +25,9 @@ function ScanContainer({ setMessage, formData, setFormData, setStage }) {
             })
     }
 
-    return <Form submitCallback={onSubmit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
-            Scan container
-        </label>
-        <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'container'} maxLength={12}
-            defaultValue={''} autoComplete={'off'} autoFocus={true} />
-    </Form>
+    return <SingleTargetForm submit={onSubmit} name={'container'} classes={'position-fixed translate-middle top-50 start-50'}>
+        Scan container
+    </SingleTargetForm>
 }
 
 function ShowContainerContent({ setMessage, formData, setFormData }) {
@@ -56,13 +53,9 @@ function ShowContainerContent({ setMessage, formData, setFormData }) {
     return < div className="d-flex flex-column mh-100" style={{ minHeight: 0 }
     }>
         <div className="w-100 d-flex flex-column pb-3 flex-shrink-0 bg-body-tertiary">
-            <Form submitCallback={onSubmit} className={'align-self-center w-100 flex-grow-1 scanwrap'}>
-                <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
-                    Scan container
-                </label>
-                <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'container'} maxLength={12}
-                    defaultValue={''} autoComplete={'off'} autoFocus={true} />
-            </Form>
+            <SingleTargetForm name={'container'} submit={onSubmit} classes={'align-self-center w-100 flex-grow-1'}>
+                Scan container
+            </SingleTargetForm>
         </div>
         <div className="table-responsive m-2 flex-grow-1" style={{ minHeight: 0, maxHeight: '70vh' }}>
             <table className="table table-striped">
