@@ -8,12 +8,12 @@ import { useState } from 'react';
 import ScanFormText from './ScanFormText.jsx';
 import ShowModal from './ShowModal.jsx';
 import { ActiveContainerAddOn } from './ActiveContainerAddOn.jsx';
+import { BUTTON_SECONDARY_CLASS, CONTAINER_FIXED_ON_CENTER, SCAN_FIELD_SIZE_AND_LOOK, SCAN_FIELD_SIZE_AND_LOOK_LABEL } from './ConstClasses.jsx';
 
 const RS_SCAN_SHIP_ID = 0
 const RS_SCAN_ITEM_ID = 1
 const RS_SCAN_TOTE_ID = 2
 const RS_SCAN_PROBLEM_CODE = 3
-const RS_DISPLAY_PROBLEM_SCREEN = 4
 
 const PSR_DAMAGED = 0
 const PSR_DAMAGED_CODE = 1
@@ -41,12 +41,12 @@ function ReceiveScanID({ user, setStage, setFormData, setMessage }) {
         }
     }
 
-    return <div className='mx-auto d-flex flex-column h-100 fs-4 mx-auto scan-wrap position-fixed translate-middle top-50 start-50'>
-        <Form submitCallback={submit} className={'align-self-center w-100 flex-grow-1 my-wrap'}>
-            <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+    return <div className={`mx-auto d-flex flex-column h-100 fs-4 mx-auto scan-wrap ${CONTAINER_FIXED_ON_CENTER} translate-middle`}>
+        <Form submitCallback={submit} className={'align-self-center w-100 flex-grow-1'}>
+            <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
                 Scan shipment id
             </label>
-            <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'shipId'} maxLength={12}
+            <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'shipId'} maxLength={12}
                 defaultValue={''} autoComplete={'off'} autoFocus={true} />
         </Form>
     </div>
@@ -79,13 +79,13 @@ function ReceiveItemID({ user, setStage, formData, setFormData, setMessage }) {
 
     return <div className='w-100 h-100 fs-4'>
         <Form names={["itemId"]} submitCallback={submit} className={'align-self-center mx-auto scan-wrap position-fixed translate-middle top-50 start-50'}>
-            <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100">
+            <label htmlFor={'item-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
                 Scan item id
             </label>
-            <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'itemId'} maxLength={13}
+            <input id={'item-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'itemId'} maxLength={13}
                 defaultValue={''} autoComplete={'off'} autoFocus={true} />
         </Form>
-        <button className='btn fs-4 btn-secondary disable-borders-left-right-smallscreen border-bottom-0 text-white fw-semibold rounded-0 position-fixed mx-auto scan-wrap bottom-0 start-50 translate-middle-x'
+        <button className={`${BUTTON_SECONDARY_CLASS} disable-borders-left-right-smallscreen border-bottom-0 rounded-0 position-fixed mx-auto scan-wrap bottom-0 start-50 translate-middle-x`}
             onClick={e => setStage(RS_SCAN_SHIP_ID)}
         >Finish receiving</button>
     </div>
@@ -147,10 +147,10 @@ function ReceiveScanToteID({ user, setStage, formData, setFormData, setMessage }
 
 
     return <Form submitCallback={submit} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
+        <label htmlFor={'item-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
             Scan {label} tote id
         </label>
-        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'toteId'} maxLength={12}
+        <input id={'item-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'toteId'} maxLength={12}
             defaultValue={''} autoComplete={'off'} autoFocus={true} />
     </Form>
 }
@@ -176,10 +176,10 @@ export function ReceiveScanProblemId({ setStage, setFormData, formData, setMessa
 
     return <div className='w-100 h-100 fs-4'>
         <Form names={["itemId"]} submitCallback={submit} className={'align-self-center mx-auto scan-wrap position-fixed translate-middle top-50 start-50'}>
-            <label htmlFor={'psr-id'} className="form-label text-center fw-bold w-100">
+            <label htmlFor={'psr-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
                 Scan PSR code
             </label>
-            <input id={'psr-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'psrId'} maxLength={12}
+            <input id={'psr-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'psrId'} maxLength={12}
                 defaultValue={''} autoComplete={'off'} autoFocus={true} />
         </Form>
         <button className='btn fs-4 btn-secondary text-white border-bottom-0 fw-semibold rounded-0 position-fixed mx-auto scan-wrap bottom-0 start-50 translate-middle-x'
