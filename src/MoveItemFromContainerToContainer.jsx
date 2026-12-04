@@ -25,9 +25,9 @@ function ChangeModeButton({ text, currentMode, targetMode, setMode, setMessage }
         {text}
         {
             (currentMode == targetMode) ?
-                (<span class="badge rounded-pill bg-dark">
+                (<span className="badge rounded-pill bg-dark">
                     Active
-                    <span class="visually-hidden">unread messages</span>
+                    <span className="visually-hidden">unread messages</span>
                 </span>)
                 :
                 (<div></div>)
