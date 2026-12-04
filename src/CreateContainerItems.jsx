@@ -9,6 +9,8 @@ const SCAN_CONTAINER = 0
 const SCAN_PRODUCTS = 1
 
 import { Form } from "./Form"
+import SingleTargetForm from "./SingleTargetForm";
+import { BUTTON_PRIMARY_CLASS } from "./ConstClasses";
 
 function ScanContainersFullscreen({ onScannedAllProducts }) {
     const [products, setProducts] = useState([])
@@ -50,13 +52,9 @@ function ScanContainersFullscreen({ onScannedAllProducts }) {
 
 
     if (products.length == 0) {
-        return <Form submitCallback={submit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
-            <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
-                Scan product
-            </label>
-            <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'product'} maxLength={13}
-                defaultValue={''} autoComplete={'off'} autoFocus={true} />
-        </Form>
+        return <SingleTargetForm maxLength={13} name={'product'} submit={submit} classes={'position-fixed translate-middle top-50 start-50'}>
+            Scan product
+        </SingleTargetForm>
     }
 
     return <div className="d-flex flex-column h-100 flex-grow-1" style={{ minHeight: 0 }}>
@@ -94,16 +92,12 @@ function ScanContainersFullscreen({ onScannedAllProducts }) {
 
         </div>
         <div className="w-100 d-flex flex-column p-2 ps-4 pe-4 flex-shrink-0 bg-body-tertiary">
-            <Form submitCallback={submit} className={'align-self-center w-100 flex-grow-1 my-wrap'}>
-                <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
-                    Scan product
-                </label>
-                <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'product'} maxLength={13}
-                    defaultValue={''} autoComplete={'off'} autoFocus={true} />
-            </Form>
-            <button className="btn btn-primary position-relative text-center fs-4 w-100" onClick={() => onScannedAllProducts(products)}>Scanned all products</button>
+            <SingleTargetForm name={'product'} maxLength={13} submit={submit} classes={'align-self-center w-100 flex-grow-1 my-wrap'}>
+                Scan product
+            </SingleTargetForm>
+            <button className={`${BUTTON_PRIMARY_CLASS} position-relative w-100`} onClick={() => onScannedAllProducts(products)}>Scanned all products</button>
         </div>
-    </div>
+    </div >
 }
 
 
@@ -119,13 +113,9 @@ function ScanContainer({ setMessage, setFormData, setStage }) {
         }
     }
 
-    return <Form submitCallback={submit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
-            Scan container
-        </label>
-        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
-            defaultValue={''} autoComplete={'off'} autoFocus={true} />
-    </Form>
+    return <SingleTargetForm name={'container'} submit={submit} classes={'scan-wrap position-fixed translate-middle top-50 start-50'}>
+        Scan container
+    </SingleTargetForm>
 }
 
 function ScanProducts({ formData, setFormData, setMessage, setStage }) {
