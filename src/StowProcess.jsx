@@ -9,6 +9,7 @@ import TextAccentLastChars from "./TextAccentLastChars.jsx";
 import ShowModal from "./ShowModal.jsx";
 import { ActiveContainerAddOn } from "./ActiveContainerAddOn.jsx";
 import ScanContainersFullscreen from "./ScanContainerFullScreenComponent.jsx";
+import { SCAN_FIELD_SIZE_AND_LOOK, SCAN_FIELD_SIZE_AND_LOOK_LABEL } from "./ConstClasses.jsx";
 
 const STOW_SCAN_DROPZONE = 0
 const STOW_SCAN_CONTAINERS = 1
@@ -32,10 +33,10 @@ function StowScanDropzone({ user, setMessage, setStage, setFormData, formData, s
     }
 
     return <Form submitCallback={submit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+        <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
             Scan dropzone to start stowing
         </label>
-        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'dropzone'} maxLength={12}
+        <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} ype={'text'} name={'dropzone'} maxLength={12}
             defaultValue={''} autoComplete={'off'} autoFocus={true} />
     </Form>
 }
@@ -74,10 +75,10 @@ function StowScanNextContainer({ setMessage, setFormData, formData, setStage }) 
     }
 
     return <Form submitCallback={onSubmit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+        <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
             Scan container
         </label>
-        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
+        <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'container'} maxLength={12}
             defaultValue={''} autoComplete={'off'} autoFocus={true} />
     </Form>
 }
@@ -116,10 +117,10 @@ function StowScanProduct({ setMessage, setFormData, formData, setStage }) {
     }
 
     return <Form submitCallback={onSubmit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+        <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
             Scan product or container
         </label>
-        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'code'} maxLength={13}
+        <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'code'} maxLength={13}
             defaultValue={''} autoComplete={'off'} autoFocus={true} />
     </Form>
 }
@@ -171,10 +172,10 @@ function StowScanLocation({ setMessage, setFormData, formData, setStage }) {
 
     return <Form submitCallback={onSubmit} className={'scan-wrap position-fixed translate-middle top-50 start-50 fs-4'}>
         <span className="fw-bold"></span>
-        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+        <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
             Scan location
         </label>
-        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'code'} maxLength={13}
+        <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'code'} maxLength={13}
             defaultValue={''} autoComplete={'off'} autoFocus={true} />
     </Form>
 }
@@ -245,10 +246,10 @@ function StowMoveContainersScanDropzone({ user, setMessage, setStage, setFormDat
 
 
     return <Form submitCallback={submit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+        <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
             Scan dropzone
         </label>
-        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'dropzone'} maxLength={12}
+        <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'dropzone'} maxLength={12}
             defaultValue={''} autoComplete={'off'} autoFocus={true} />
     </Form>
 }
@@ -315,7 +316,6 @@ export function Stow({ user }) {
     if (formData.code) {
         title.push(formData.code)
     }
-
 
     return <div className="d-flex flex-column vh-100">
         <ApplicationHeader operationStatus={message.type} user={user} header={title.join(' - ')} displayOptionsMenu={true}>
