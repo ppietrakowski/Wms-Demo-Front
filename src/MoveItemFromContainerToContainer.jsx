@@ -6,6 +6,7 @@ import { InlineMessage } from "./InlineMessage.jsx";
 import { api } from "./api.jsx";
 import apiGetMessage from './apiGetMessage.jsx'
 import { Form } from "./Form.jsx";
+import SingleTargetForm from "./SingleTargetForm.jsx";
 
 const MOVE_MODE_SINGLE = 0
 const MOVE_MODE_ALL_PRODUCT = 1
@@ -43,13 +44,9 @@ function ScanSourceContainer({ setFormData, setMessage, advanceStage }) {
         advanceStage()
     }
 
-    return <Form submitCallback={onSubmitContainer} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
-            Scan source container id
-        </label>
-        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
-            defaultValue={''} autoComplete={'off'} autoFocus={true} />
-    </Form>
+    return <SingleTargetForm name={'container'} submit={onSubmitContainer} classes={'align-self-center mx-auto m-1 position-fixed translate-middle top-50 start-50'}>
+        Scan source container id
+    </SingleTargetForm>
 }
 
 function ScanProduct({ setFormData, formData, setMessage, advanceStage }) {
@@ -68,13 +65,9 @@ function ScanProduct({ setFormData, formData, setMessage, advanceStage }) {
             })
     }
 
-    return <Form submitCallback={checkHasProduct} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
-            Scan product from source container
-        </label>
-        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'product'} maxLength={13}
-            defaultValue={''} autoComplete={'off'} autoFocus={true} />
-    </Form>
+    return <SingleTargetForm maxLength={13} name={'product'} submit={checkHasProduct} classes={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
+        Scan product from source container
+    </SingleTargetForm>
 }
 
 
@@ -95,13 +88,9 @@ function ScanProductDestinationContainer({ setFormData, setMessage, formData, mo
             .catch(e => setMessage({ message: apiGetMessage(e), type: 'danger' }))
     }
 
-    return <Form submitCallback={doMoveToContainer} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
-            Scan destination container id
-        </label>
-        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'destinationContainer'} maxLength={12}
-            defaultValue={''} autoComplete={'off'} autoFocus={true} />
-    </Form>
+    return <SingleTargetForm name={'destinationContainer'} submit={doMoveToContainer} classes={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
+        Scan destination container id
+    </SingleTargetForm>
 }
 
 
@@ -125,13 +114,9 @@ function ScanDestinationContainer({ setFormData, setMessage, formData, moveMode,
             .catch(e => setMessage({ message: apiGetMessage(e), type: 'danger' }))
     }
 
-    return <Form submitCallback={doMoveToContainer} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
-            Scan destination container id
-        </label>
-        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'destinationContainer'} maxLength={12}
-            defaultValue={''} autoComplete={'off'} autoFocus={true} />
-    </Form>
+    return <SingleTargetForm name={'destinationContainer'} submit={doMoveToContainer} classes={'align-self-center mx-auto m-1 position-fixed translate-middle top-50 start-50'}>
+        Scan destination container id
+    </SingleTargetForm>
 }
 
 const FullContainerStages = [
@@ -153,13 +138,9 @@ function ScanClearContainer({ setMessage }) {
             .then(() => setMessage({ message: 'Cleared container!', type: 'success' }))
     }
 
-    return <Form submitCallback={onSubmitContainer} className={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'item-id'} className="form-label text-center fw-bold w-100 fs-4">
-            Scan container to clear
-        </label>
-        <input id={'item-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'container'} maxLength={12}
-            defaultValue={''} autoComplete={'off'} autoFocus={true} />
-    </Form>
+    return <SingleTargetForm name={'container'} submit={onSubmitContainer} classes={'align-self-center mx-auto m-1 scan-wrap position-fixed translate-middle top-50 start-50'}>
+        Scan container to clear
+    </SingleTargetForm>
 }
 
 const RemoveProductMode = [
