@@ -4,6 +4,7 @@ import { api } from "./api.jsx";
 import { InlineMessage } from "./InlineMessage.jsx";
 import { Form } from "./Form.jsx";
 import ScanContainersFullscreen from "./ScanContainerFullScreenComponent.jsx";
+import { SCAN_FIELD_SIZE_AND_LOOK, SCAN_FIELD_SIZE_AND_LOOK_LABEL } from "./ConstClasses.jsx";
 
 function MVDScanContainers({ setMessage, onScannedAllContainers }) {
     return <ScanContainersFullscreen onScannedAllContainers={onScannedAllContainers} onValidCodeScanned={() => setMessage({})} onInvalidCodeScanned={() => setMessage({ message: 'Invalid container code', type: 'error' })} />
@@ -21,10 +22,10 @@ function ScanDropzone({ setStage, formData, setMessage }) {
     }
 
     return <Form submitCallback={submit} className={'scan-wrap position-fixed translate-middle top-50 start-50'}>
-        <label htmlFor={'ship-id'} className="form-label text-center fw-bold w-100">
+        <label htmlFor={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK_LABEL}`}>
             Scan dropzone
         </label>
-        <input id={'ship-id'} className={`form-control bg-body-secondary form-control-lg fs-3`} type={'text'} name={'dropzone'} maxLength={12}
+        <input id={'ship-id'} className={`${SCAN_FIELD_SIZE_AND_LOOK}`} type={'text'} name={'dropzone'} maxLength={12}
             defaultValue={''} autoComplete={'off'} autoFocus={true} />
     </Form>
 }
@@ -40,7 +41,7 @@ export function MoveToDropzone({ user }) {
     const [message, setMessage] = useState({ type: '' })
     const Component = Stages[stage]
 
-    return <div className="d-flex flex-column vh-100 fs-4" style={{ maxHeight: '100vh' }}>
+    return <div className="d-flex flex-column vh-100 fs-4" style={{ maxHeight: '100dvh' }}>
         <ApplicationHeader header="Move to dropzone" user={user} displayOptionsMenu={true} operationStatus="primary">
         </ApplicationHeader>
         {message.message && <InlineMessage message={message.message} type={message.type} setMessage={setMessage} />}

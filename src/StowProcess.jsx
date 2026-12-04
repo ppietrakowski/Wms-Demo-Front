@@ -317,7 +317,7 @@ export function Stow({ user }) {
         title.push(formData.code)
     }
 
-    return <div className="d-flex flex-column vh-100">
+    return <div className="d-flex flex-column vh-100 fs-4">
         <ApplicationHeader operationStatus={message.type} user={user} header={title.join(' - ')} displayOptionsMenu={true}>
             {
                 stage <= STOW_SCAN_CONTAINER ?
