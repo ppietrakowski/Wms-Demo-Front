@@ -312,8 +312,8 @@ export function Stow({ user }) {
         {message.message && <InlineMessage message={message.message} type={message.type} setMessage={setMessage} />}
         <Component user={user} message={message} formData={formData} setFormData={setFormData} setStage={setStage} stage={stage} setMessage={setMessage} />
         <ShowModal id={'end-stow-session'} title={'End stow session'} buttons={
-            [<button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>,
-            <div className="d-flex">
+            [<button type="button" key={'cancel'} className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>,
+            <div key={'end-session-yes'} className="d-flex">
                 <button type="button" className="btn btn-primary m-1" onClick={e => sendEndStowSessionRequest(setStage, setFormData, setMessage)} data-bs-dismiss="modal">Yes</button>
                 <button type="button" className="btn btn-primary m-1" onClick={e => setStage(STOW_MOVE_CONTAINERS_ENDSESSION)} data-bs-dismiss="modal">No</button>
             </div>

@@ -173,12 +173,11 @@ export default function MoveItemFromContainerToContainer({ user }) {
         <InlineMessage message={message.message} type={message.type} setMessage={setMessage} />
         <Component setFormData={setFormData} formData={formData} setMessage={setMessage} moveMode={mode} advanceStage={advanceStage} />
 
-        <ShowModal buttons={[<button className="btn btn-dark" data-bs-dismiss="modal">Cancel</button>]} id={'show-mode-change'} title={'Change moving mode'}>
-            <div className="d-flex flex-column">
+        <ShowModal buttons={[<button key='cancel' className="btn btn-dark" data-bs-dismiss="modal">Cancel</button>]} id={'show-mode-change'} title={'Change moving mode'}>
+            <div key={'mode'} className="d-flex flex-column">
                 <ChangeModeButton currentMode={mode} setMessage={setMessage} targetMode={MOVE_MODE_SINGLE} setMode={setMode} text={'Single move mode'} />
                 <ChangeModeButton currentMode={mode} setMessage={setMessage} targetMode={MOVE_MODE_ALL_PRODUCT} setMode={setMode} text={'Full product move mode'} />
                 <ChangeModeButton currentMode={mode} setMessage={setMessage} targetMode={MOVE_MODE_ALL_CONTAINER} setMode={setMode} text={'Full container move mode'} />
-
                 <ChangeModeButton currentMode={mode} setMessage={setMessage} targetMode={MOVE_CLEAR_CONTAINER} setMode={setMode} text={'Clear container mode'} />
             </div>
         </ShowModal>

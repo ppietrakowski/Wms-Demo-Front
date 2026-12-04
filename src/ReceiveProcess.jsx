@@ -204,12 +204,12 @@ export function Receive({ user }) {
         {(stage == RS_SCAN_PROBLEM_CODE) && <ReceiveScanProblemId setMessage={setMessage} formData={formData} setFormData={setFormData} user={user} setStage={setStage} />}
         <ShowModal id={'raise-error'} title={'Select problem reason'} buttons={
             [
-                <button type="button" className="btn btn-dark m-1" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" key={'cancel'} className="btn btn-dark m-1" data-bs-dismiss="modal">Cancel</button>
             ]}>
             <div className="d-flex flex-column">
-                <button type="button" className="btn btn-secondary fw-semibold app-border-secondary m-1" onClick={e => submitPSRReason(PSR_DAMAGED)} data-bs-dismiss="modal">Damaged</button>
-                <button type="button" className="btn btn-secondary fw-semibold app-border-secondary m-1" onClick={e => submitPSRReason(PSR_DAMAGED_CODE)} data-bs-dismiss="modal">Unreadable code</button>
-                <button type="button" className="btn btn-secondary fw-semibold app-border-secondary m-1" onClick={e => submitPSRReason(PSR_OTHER)} data-bs-dismiss="modal">Other</button>
+                <button key={'damaged'} type="button" className="btn btn-secondary fw-semibold app-border-secondary m-1" onClick={e => submitPSRReason(PSR_DAMAGED)} data-bs-dismiss="modal">Damaged</button>
+                <button key={'unreadable-code'} type="button" className="btn btn-secondary fw-semibold app-border-secondary m-1" onClick={e => submitPSRReason(PSR_DAMAGED_CODE)} data-bs-dismiss="modal">Unreadable code</button>
+                <button key={'other'} type="button" className="btn btn-secondary fw-semibold app-border-secondary m-1" onClick={e => submitPSRReason(PSR_OTHER)} data-bs-dismiss="modal">Other</button>
             </div>
         </ShowModal>
     </div>

@@ -69,7 +69,7 @@ function ShowContainerContent({ setMessage, formData, setFormData }) {
                     </tr>
                 </thead>
                 <tbody>
-                    {products.map((v, i) => <tr>
+                    {products.map((v, i) => <tr key={v.id}>
                         <td>{i + 1}</td>
                         <td>{v.name}</td>
                         <td>{v.id}</td>

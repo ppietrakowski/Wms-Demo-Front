@@ -35,7 +35,7 @@ export default function ScanContainersFullscreen({ onScannedAllContainers, onInv
                     </tr>
                 </thead>
                 <tbody>
-                    {containers.map((v, i) => <tr>
+                    {containers.map((v, i) => <tr key={v}>
                         <td>{i + 1}</td>
                         <td>{v}</td>
                     </tr>)
