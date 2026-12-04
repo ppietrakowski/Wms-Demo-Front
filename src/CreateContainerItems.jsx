@@ -175,7 +175,7 @@ export default function CreateContainerItems({ user }) {
 
     const Component = States[stage]
 
-    return <div className="w-100 d-flex flex-column vh-100">
+    return <div className="w-100 d-flex flex-column" style={{ height: '100dvh' }}>
         <ApplicationHeader header={'Create Container'} user={user} displayOptionsMenu={true} operationStatus={message.type || 'primary'}>
         </ApplicationHeader>
         {message.message && <InlineMessage message={message.message} type={message.type} setMessage={setMessage} />}
